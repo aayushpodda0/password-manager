@@ -22,7 +22,7 @@ This is a portfolio project for one browser on your own machine. It is not a rep
 ## Run
 
 ```bash
-cd harbor
+cd harbour
 npm install
 npm run dev
 ```
