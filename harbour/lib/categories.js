@@ -13,7 +13,7 @@ export function categoryLabel(id) {
 const TILES = ["#b8432f", "#2f5d50", "#3d4f7c", "#8a5a2b", "#6b3f55", "#3f5e3a"];
 
 export function tileColor(name) {
-  const source = name || "Harbor";
+  const source = name || "Harbour";
   let hash = 0;
   for (const character of source) {
     hash = (hash * 31 + character.charCodeAt(0)) >>> 0;

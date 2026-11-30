@@ -32,10 +32,10 @@ export default function EditorSheet({ draft, mode, onChange, onClose, onSave }) 
   }
 
   return (
-    <div className="fixed inset-0 z-30 flex items-end justify-center bg-[#1a1714]/40 p-3 sm:items-center">
+    <div className="fixed inset-0 z-30 flex items-end justify-center bg-[#1a1714]/45 p-3 sm:items-center">
       <form
         onSubmit={submit}
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[28px] bg-[#fffaf3] p-5 shadow-2xl sm:p-7"
+        className="animate-entrance max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-[28px] bg-[#fffaf3] p-5 shadow-2xl sm:p-7"
         role="dialog"
         aria-modal="true"
         aria-labelledby="editor-title"
@@ -52,6 +52,7 @@ export default function EditorSheet({ draft, mode, onChange, onClose, onSave }) 
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close login editor"
             className="rounded-full px-3 py-1 text-sm font-semibold text-[#6b625a]"
           >
             Close
@@ -80,6 +81,7 @@ export default function EditorSheet({ draft, mode, onChange, onClose, onSave }) 
             type="file"
             accept="image/*"
             className="sr-only"
+            aria-label="Choose a reference photo"
             onChange={(event) => {
               attachPhoto(event.target.files?.[0]);
               event.target.value = "";
@@ -95,11 +97,16 @@ export default function EditorSheet({ draft, mode, onChange, onClose, onSave }) 
             Remove photo
           </button>
         )}
-        {imageError && <p className="mt-2 text-sm text-[#9a3412]">{imageError}</p>}
+        {imageError && (
+          <p className="mt-2 text-sm text-[#9a3412]" role="alert">
+            {imageError}
+          </p>
+        )}
 
         <Field label="Name" htmlFor="site">
           <input
             id="site"
+            autoFocus
             value={draft.site}
             onChange={(event) => onChange({ ...draft, site: event.target.value })}
             placeholder="Facebook"
@@ -140,15 +147,25 @@ export default function EditorSheet({ draft, mode, onChange, onClose, onSave }) 
           </div>
           <div className="mt-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="flex gap-1" aria-hidden="true">
+              <span
+                className="flex gap-1"
+                role="meter"
+                aria-label={`Password strength: ${strength.label}`}
+                aria-valuemin={0}
+                aria-valuemax={5}
+                aria-valuenow={strength.score}
+              >
                 {[0, 1, 2, 3, 4].map((bar) => (
                   <span
                     key={bar}
                     className={`h-1.5 w-5 rounded-full ${barColor(strength.score, bar)}`}
+                    aria-hidden="true"
                   />
                 ))}
               </span>
-              <span className="text-xs text-[#6b625a]">{strength.label}</span>
+              <span className="text-xs font-medium text-[#51483f]">
+                {strength.label}
+              </span>
             </div>
             <button
               type="button"

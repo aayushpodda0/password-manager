@@ -1,4 +1,4 @@
-# Harbor
+# Harbour
 
 A visual password shelf built with Next.js, React, and JavaScript.
 

@@ -98,7 +98,7 @@ export async function unlockVault(password) {
   const dataValue = localStorage.getItem(DATA_KEY);
 
   if (!saltValue || !checkValue || !dataValue) {
-    throw new Error("This browser does not have a Harbor vault yet.");
+    throw new Error("This browser does not have a Harbour vault yet.");
   }
 
   const key = await deriveKey(password, fromBase64(saltValue));

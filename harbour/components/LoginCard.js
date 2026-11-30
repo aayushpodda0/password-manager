@@ -45,11 +45,12 @@ export default function LoginCard({
           {entry.site}
         </h3>
         {entry.link && (
-          <p className="mt-1 truncate text-xs text-[#8a7d72]">{entry.link}</p>
+          <p className="mt-1 truncate text-xs text-[#6b625a]">{entry.link}</p>
         )}
 
         <Field
           label="Username"
+          site={entry.site}
           value={entry.username || "No username"}
           muted={!entry.username}
           copied={copied === "username"}
@@ -58,6 +59,7 @@ export default function LoginCard({
         />
         <Field
           label="Password"
+          site={entry.site}
           value={revealed ? entry.password : "•".repeat(Math.min(entry.password.length, 12))}
           mono
           copied={copied === "password"}
@@ -67,6 +69,8 @@ export default function LoginCard({
             <button
               type="button"
               onClick={onToggle}
+              aria-label={`${revealed ? "Hide" : "Show"} password for ${entry.site}`}
+              aria-pressed={revealed}
               className="text-xs font-semibold text-[#8a5a44]"
             >
               {revealed ? "Hide" : "Show"}
@@ -114,11 +118,11 @@ export default function LoginCard({
   );
 }
 
-function Field({ label, value, mono, muted, copied, onCopy, canCopy, extra }) {
+function Field({ label, site, value, mono, muted, copied, onCopy, canCopy, extra }) {
   return (
     <div className="mt-3">
       <div className="flex items-center justify-between">
-        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#8a7d72] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#6b625a] uppercase">
           {label}
         </p>
         {extra}
@@ -127,7 +131,7 @@ function Field({ label, value, mono, muted, copied, onCopy, canCopy, extra }) {
         <p
           className={`min-w-0 flex-1 truncate text-sm ${
             mono ? "font-mono tracking-wide" : ""
-          } ${muted ? "text-[#a3988d]" : "text-[#1a1714]"}`}
+          } ${muted ? "text-[#6b625a]" : "text-[#1a1714]"}`}
         >
           {value}
         </p>
@@ -135,6 +139,7 @@ function Field({ label, value, mono, muted, copied, onCopy, canCopy, extra }) {
           <button
             type="button"
             onClick={onCopy}
+            aria-label={`Copy ${label.toLowerCase()} for ${site}`}
             className="shrink-0 text-xs font-semibold text-[#2f5d50]"
           >
             {copied ? "Copied" : "Copy"}

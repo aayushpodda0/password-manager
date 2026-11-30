@@ -30,30 +30,58 @@ export default function LockGate({ mode, busy, error, onSetup, onUnlock, onErase
   const message = localError || error;
 
   return (
-    <div className="mx-auto grid min-h-screen max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-      <section>
+    <main className="mx-auto grid min-h-screen max-w-6xl items-center gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
+      <section className="animate-entrance">
         <p className="text-xs font-semibold tracking-[0.22em] text-[#8a5a44] uppercase">
-          Personal vault
+          Personal vault · Harbour
         </p>
-        <h1 className="font-display mt-4 max-w-xl text-5xl leading-[0.95] text-[#1a1714] sm:text-7xl">
-          A shelf for every login.
+        <h1 className="font-display mt-4 max-w-xl text-5xl leading-[0.98] text-[#1a1714] sm:text-6xl xl:text-7xl">
+          Your logins, in their place.
         </h1>
         <p className="mt-6 max-w-md text-lg leading-8 text-[#5e564e]">
-          Save the passwords you use for social apps, work, and everything else.
-          Pin a photo to each one so you can recognize it at a glance.
+          A calm, private shelf for the accounts you use every day. Add a login,
+          recognise it quickly, and keep its secret on this device.
         </p>
+
+        <section className="mt-8" aria-labelledby="how-it-works">
+          <h2
+            id="how-it-works"
+            className="text-xs font-semibold tracking-[0.18em] text-[#51483f] uppercase"
+          >
+            How it works
+          </h2>
+          <ol className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+            {[
+              ["01", "Create a master password"],
+              ["02", "Encrypt in this browser"],
+              ["03", "Unlock on this device"],
+            ].map(([number, title]) => (
+              <li
+                key={number}
+                className="flex items-start gap-3 rounded-2xl border border-[#ddcfbf] bg-[#fffaf3]/75 p-3"
+              >
+                <span className="font-mono text-xs font-semibold text-[#814832]">
+                  {number}
+                </span>
+                <span className="text-sm font-medium leading-5 text-[#3c342e]">
+                  {title}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
       </section>
 
       <form
         onSubmit={submit}
-        className="rounded-[28px] border border-[#e4d8c8] bg-[#fffaf3] p-6 shadow-[0_24px_60px_rgba(70,42,24,0.08)] sm:p-8"
+        className="animate-entrance-delayed rounded-[28px] border border-[#e4d8c8] bg-[#fffaf3] p-6 shadow-[0_24px_60px_rgba(70,42,24,0.08)] sm:p-8"
       >
         <h2 className="font-display text-3xl text-[#1a1714]">
-          {isSetup ? "Create your master password" : "Unlock Harbor"}
+          {isSetup ? "Create your master password" : "Unlock Harbour"}
         </h2>
         <p className="mt-3 text-sm leading-6 text-[#6b625a]">
           {isSetup
-            ? "Harbor encrypts your logins in this browser. The master password is never saved. If you forget it, the shelf cannot be opened."
+            ? "Harbour encrypts your logins in this browser. Your master password is never saved. If you forget it, this vault cannot be opened."
             : "Your logins stay on this device. Enter the master password to open the shelf."}
         </p>
 
@@ -66,6 +94,7 @@ export default function LockGate({ mode, busy, error, onSetup, onUnlock, onErase
           autoComplete={isSetup ? "new-password" : "current-password"}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
+          aria-invalid={Boolean(message)}
           className="mt-2 w-full rounded-2xl border border-[#e0d3c4] bg-white px-4 py-3 text-[#1a1714] outline-none focus:border-[#b8432f]"
         />
 
@@ -80,6 +109,7 @@ export default function LockGate({ mode, busy, error, onSetup, onUnlock, onErase
               autoComplete="new-password"
               value={confirm}
               onChange={(event) => setConfirm(event.target.value)}
+              aria-invalid={Boolean(localError && password !== confirm)}
               className="mt-2 w-full rounded-2xl border border-[#e0d3c4] bg-white px-4 py-3 text-[#1a1714] outline-none focus:border-[#b8432f]"
             />
           </>
@@ -94,6 +124,7 @@ export default function LockGate({ mode, busy, error, onSetup, onUnlock, onErase
         <button
           type="submit"
           disabled={busy}
+          aria-label={busy ? "Working" : isSetup ? "Create your Harbour vault" : "Unlock Harbour"}
           className="mt-6 w-full rounded-full bg-[#1a1714] px-5 py-3 text-sm font-semibold text-[#f6efe6] transition hover:bg-[#3a312b] disabled:opacity-60"
         >
           {busy ? "Working..." : isSetup ? "Create shelf" : "Unlock"}
@@ -135,6 +166,6 @@ export default function LockGate({ mode, busy, error, onSetup, onUnlock, onErase
           </div>
         )}
       </form>
-    </div>
+    </main>
   );
 }

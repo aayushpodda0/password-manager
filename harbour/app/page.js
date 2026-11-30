@@ -1,5 +1,5 @@
-import HarborApp from "@/components/HarborApp";
+import HarbourApp from "@/components/HarbourApp";
 
 export default function Home() {
-  return <HarborApp />;
+  return <HarbourApp />;
 }

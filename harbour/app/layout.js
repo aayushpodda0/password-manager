@@ -17,9 +17,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata = {
-  title: "Harbor — a shelf for your logins",
+  title: "Harbour — a shelf for your logins",
   description:
-    "A personal password shelf. Save logins, pin a reference photo, and search them in the browser.",
+    "A private password shelf. Save logins, pin a reference photo, and search them in your browser.",
 };
 
 export default function RootLayout({ children }) {
